@@ -85,6 +85,21 @@
         }
       }, delay);
     };
+    addMessageListener("UCPageScroll:FocusSearch", () => {
+      // Bonjourr may render the search bar after load; retry briefly.
+      let tries = 0;
+      const attempt = () => {
+        const input = content.document.getElementById("searchbar");
+        sendAsyncMessage("UCPageScroll:Log", "focus searchbar: " + (input ? "found" : "missing"));
+        if (input) {
+          content.focus();
+          input.focus();
+          if (content.document.activeElement === input) return;
+        }
+        if (++tries < 10) content.setTimeout(attempt, 100);
+      };
+      attempt();
+    });
     addEventListener("DOMContentLoaded", event => {
       if (event.target === content.document && !isBonjourr()) sendAsyncMessage("UCPageScroll:Color", null);
     }, true);
@@ -95,8 +110,12 @@
       content.setTimeout(() => scheduleSample(0), 400);
       // New tab pages may be preloaded hidden; resample once shown.
       content.document.addEventListener("visibilitychange", () => {
-        if (!content.document.hidden) scheduleSample(0);
+        if (!content.document.hidden) {
+          scheduleSample(0);
+          sendAsyncMessage("UCPageScroll:WantFocus");
+        }
       });
+      if (!content.document.hidden) sendAsyncMessage("UCPageScroll:WantFocus");
       // Wallpaper swaps and Bonjourr rewriting theme-color both show up as DOM mutations.
       new content.MutationObserver(() => scheduleSample()).observe(content.document, {
         subtree: true,
@@ -139,9 +158,22 @@
 
   const onLog = ({ data }) => console.log("[uc]", data);
 
+  // Only steal focus from an untouched, empty URL bar.
+  const onWantFocus = ({ target: browser }) => {
+    // Firefox focuses the URL bar after load, so check again a little later.
+    for (const delay of [0, 150, 400]) {
+      setTimeout(() => {
+        if (browser !== gBrowser.selectedBrowser || !gURLBar.focused || gURLBar.value) return;
+        browser.focus();
+        browser.messageManager.sendAsyncMessage("UCPageScroll:FocusSearch");
+      }, delay);
+    }
+  };
+
   window.messageManager.addMessageListener(MESSAGE, onMessage);
   window.messageManager.addMessageListener("UCPageScroll:Log", onLog);
   window.messageManager.addMessageListener("UCPageScroll:Color", onColor);
+  window.messageManager.addMessageListener("UCPageScroll:WantFocus", onWantFocus);
   window.messageManager.loadFrameScript(frameScript, true);
   gBrowser.tabContainer.addEventListener("TabSelect", syncRoot);
   const progressListener = { onLocationChange: () => syncRoot() };
@@ -154,6 +186,7 @@
     window.messageManager.removeMessageListener(MESSAGE, onMessage);
     window.messageManager.removeMessageListener("UCPageScroll:Log", onLog);
     window.messageManager.removeMessageListener("UCPageScroll:Color", onColor);
+    window.messageManager.removeMessageListener("UCPageScroll:WantFocus", onWantFocus);
     gBrowser.tabContainer.removeEventListener("TabSelect", syncRoot);
     gBrowser.removeProgressListener(progressListener);
   }, { once: true });

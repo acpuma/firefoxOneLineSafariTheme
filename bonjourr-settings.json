@@ -1,0 +1,302 @@
+{
+  "about": {
+    "browser": "firefox",
+    "version": "22.3.0"
+  },
+  "advanced": {
+    "altMode": true,
+    "escKey": true
+  },
+  "showall": true,
+  "lang": "en",
+  "dark": "system",
+  "favicon": "➕",
+  "tabtitle": "",
+  "greeting": "",
+  "greetingsize": "3",
+  "greetingsmode": "auto",
+  "pagegap": 1,
+  "pagewidth": 2200,
+  "time": true,
+  "main": true,
+  "dateformat": "auto",
+  "quicklinks": true,
+  "textShadow": 0.2,
+  "announcements": "major",
+  "review": -1,
+  "css": "/* round searchbar */\n#sb_container, #searchbar-wrapper {\n    border-radius: 100px;\n}\n/* adds logo to the searchbar */\n#searchbar {\n  /* use any direct link to an image you want */\n  background: url('https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg') no-repeat 15px center;\n  /* you might need to play around with the two following values to get to a fitting result */\n  background-size: 23px;\n  padding-left: 47px;\n\n}\n\n/* Hides photo author credits. */\n\n#credit {\n  visibility: hidden;\n  opacity: 0;\n  transition: opacity 0.4s, visibility 0.4s;\n}\n\n#credit-container:hover #credit {\n  visibility: visible;\n  opacity: 1;\n}\n\n/* quicklink favicons */\n#linkblocks #linksfqknmb a {--quicklink-favicon: url(\"https://services.bonjourr.fr/favicon/blob/https://www.sahibinden.com\");--quicklink-title-inset: 36px;}\n#linkblocks #linksdjahqq a {--quicklink-favicon: url(\"https://services.bonjourr.fr/favicon/blob/https://github.com\");--quicklink-title-inset: 36px;}\n#linkblocks #linkshbnqjf a {--quicklink-favicon: url(\"https://services.bonjourr.fr/favicon/blob/https://gemini.google.com\");--quicklink-title-inset: 36px;}\n#linkblocks #linksrboaok a {--quicklink-favicon: url(\"https://services.bonjourr.fr/favicon/blob/https://www.trendyol.com\");--quicklink-title-inset: 36px;}\n#linkblocks #linksoqjikn a {--quicklink-favicon: url(\"https://services.bonjourr.fr/favicon/blob/https://www.seslisozluk.net\");--quicklink-title-inset: 36px;}\n#linkblocks #linksjnhnln a {--quicklink-favicon: url(\"https://services.bonjourr.fr/favicon/blob/https://www.hepsiburada.com\");--quicklink-title-inset: 36px;}\n#linkblocks #linksmeimad a {--quicklink-favicon: url(\"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Google_Maps_icon_%282015-2020%29.svg/500px-Google_Maps_icon_%282015-2020%29.svg.png?utm_source=tr.wikipedia.org&utm_campaign=index&utm_content=thumbnail\");--quicklink-title-inset: 36px;}\n#linkblocks #linksgnqfdp a {--quicklink-favicon: url(\"https://services.bonjourr.fr/favicon/blob/https://www.n11.com\");--quicklink-title-inset: 36px;}\n#linkblocks #linksajqecj a {--quicklink-favicon: url(\"https://services.bonjourr.fr/favicon/blob/https://www.akakce.com\");--quicklink-title-inset: 36px;}\n/* end quicklink favicons */\n\n#linkblocks {\n    --quicklink-row-scale: calc(196 / (7.1 * 16));\n    width: min(1120px, calc(100vw - 64px)) !important;\n    max-width: 100% !important;\n  }\n\n  #linkblocks.medium {\n    --quicklink-row-scale: calc(196 / (5.5 * 16));\n  }\n\n  #linkblocks.small {\n    --quicklink-row-scale: calc(196 / (4 * 16));\n  }\n\n  #linkblocks.inline {\n    --quicklink-row-scale: calc(196 / (13 * 16));\n  }\n\n  #linkblocks.text {\n    --quicklink-row-scale: calc(196 / (5 * 16));\n  }\n\n  #linkblocks .link-group {\n    width: 100% !important;\n  }\n\n  #linkblocks .link-list:not(.in-drag) {\n    display: flex !important;\n    flex-wrap: wrap !important;\n    justify-content: center !important;\n    gap: 16px !important;\n    width: 100% !important;\n    max-width: calc(var(--links-width, 1120px) * var(--quicklink-row-scale) - 16px) !important;\n    font-size: 16px !important;\n    border: 0 !important;\n    box-sizing: border-box !important;\n  }\n\n  #linkblocks .link-elem:not(.removed) {\n    width: min(120px, 100%) !important;\n    flex-shrink: 0 !important;\n  }\n\n  #linkblocks .link-elem a {\n    display: flex !important;\n    flex-direction: column !important;\n    width: 100% !important;\n    padding: 0 !important;\n    overflow: hidden !important;\n    border-radius: 16px !important;\n    background: rgba(230, 230, 230, 0.86) !important;\n    backdrop-filter: blur(8px) !important;\n    box-shadow: 0 8px 10px rgba(0, 0, 0, 0.45), 0 2px 5px rgba(0, 0, 0, 0.28) !important;\n    color: #eeeeee !important;\n    text-shadow: none !important;\n  }\n\n  #linkblocks .link-elem .link-icon {\n    display: flex !important;\n    align-items: center !important;\n    justify-content: center !important;\n    width: 100% !important;\n    height: 66px !important;\n    margin: 0 !important;\n    padding: 0 !important;\n    border: 0 !important;\n    border-radius: 0 !important;\n    background: transparent !important;\n    box-shadow: none !important;\n    transform: none !important;\n  }\n\n  #linkblocks .link-elem .link-icon img {\n    display: block !important;\n    opacity: 1 !important;\n    width: 100% !important;\n    height: 100% !important;\n    object-fit: cover !important;\n    object-position: top center !important;\n    border-radius: 0 !important;\n    transform: none !important;\n  }\n\n  #linkblocks .link-elem .link-elem-title {\n    display: block !important;\n    box-sizing: border-box !important;\n    width: 100% !important;\n    height: 22px !important;\n    min-height: 22px !important;\n    max-height: 22px !important;\n    padding: 2px 4px 7px var(--quicklink-title-inset, 12px) !important;\n    background-color: transparent !important;\n    background-image: var(--quicklink-favicon, none) !important;\n    background-size: 16px 16px !important;\n    background-position: 12px center !important;\n    background-repeat: no-repeat !important;\n    font-size: 12px !important;\n    font-weight: 400 !important;\n    line-height: 18px !important;\n    letter-spacing: 0 !important;\n    text-align: start !important;\n    white-space: nowrap !important;\n    overflow: hidden !important;\n    text-overflow: ellipsis !important;\n    text-decoration: none !important;\n\t\t\t\tcolor: black !important;\n  }\n\n  #linkblocks .link-elem a:hover {\n    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.32) !important;\n  }\n\n  #linkblocks .link-elem a:focus-visible,\n  #linkblocks .link-elem.selected a {\n    outline: 2px solid #fabd2f !important;\n    outline-offset: 3px !important;\n  }\t\n\t",
+  "hide": {
+    "greetings": true,
+    "settingsicon": true
+  },
+  "linkstyle": "large",
+  "linktitles": false,
+  "linkbackgrounds": false,
+  "linknewtab": false,
+  "linksrow": "3",
+  "linkiconradius": "1.2",
+  "linkgroups": {
+    "on": false,
+    "selected": "default",
+    "groups": [
+      "default"
+    ],
+    "pinned": [],
+    "synced": []
+  },
+  "backgrounds": {
+    "type": "images",
+    "fadein": 300,
+    "blur": 0,
+    "bright": 0.3,
+    "frequency": "tabs",
+    "color": "#185A63",
+    "urls": "",
+    "images": "unsplash-images-search",
+    "videos": "bonjourr-videos-daylight",
+    "mute": true,
+    "queries": {
+      "unsplash-images-search": "nature"
+    },
+    "texture": {
+      "type": "none",
+      "color": "#4d4d4d",
+      "opacity": 0.45,
+      "size": 313
+    },
+    "pausedVideo": {
+      "urls": {
+        "full": "https://medias.bonjourr.fr/videos/pixabay/216134/1440x900.webm",
+        "medium": "https://medias.bonjourr.fr/videos/pixabay/216134/160x100.webm",
+        "small": "https://medias.bonjourr.fr/videos/pixabay/216134/160x100.webm"
+      },
+      "format": "video",
+      "page": "https://pixabay.com/videos/id-216134/",
+      "username": "JoshuaWoroniecki",
+      "duration": 20,
+      "thumbnail": "https://cdn.pixabay.com/video/2024/06/10/216134_large.jpg"
+    },
+    "pausedImage": {
+      "color": "#8ca6c0",
+      "urls": {
+        "full": "https://images.unsplash.com/photo-1559666126-84f389727b9a?ixid=M3w4ODczOHwwfDF8cmFuZG9tfHx8fHx8fHx8MTc5NjMzMjU3MXw&ixlib=rb-4.1.0&auto=format&fit=crop&crop=entropy&h=1964&w=3024&q=80",
+        "medium": "https://images.unsplash.com/photo-1559666126-84f389727b9a?ixid=M3w4ODczOHwwfDF8cmFuZG9tfHx8fHx8fHx8MTc5NjMzMjU3MXw&ixlib=rb-4.1.0&auto=format&fit=crop&crop=entropy&h=982&w=1512&q=50",
+        "small": "https://images.unsplash.com/photo-1559666126-84f389727b9a?ixid=M3w4ODczOHwwfDF8cmFuZG9tfHx8fHx8fHx8MTc5NjMzMjU3MXw&ixlib=rb-4.1.0&auto=format&fit=crop&crop=entropy&h=196&w=302&q=60"
+      },
+      "format": "image",
+      "page": "https://unsplash.com/photos/white-sands-dunes-with-rising-moon-aaIN3y2zcMQ",
+      "username": "wildhoney",
+      "download": "https://unsplash.com/photos/aaIN3y2zcMQ/download?ixid=M3w4ODczOHwwfDF8cmFuZG9tfHx8fHx8fHx8MTc5NjMzMjU3MXw",
+      "name": "John Fowler",
+      "exif": {
+        "name": "NIKON CORPORATION, NIKON D90",
+        "make": "NIKON CORPORATION",
+        "model": "NIKON D90",
+        "exposure_time": "1/160",
+        "aperture": "10.0",
+        "focal_length": "230.0",
+        "iso": 800
+      }
+    }
+  },
+  "clock": {
+    "size": 1,
+    "ampm": false,
+    "analog": false,
+    "seconds": false,
+    "ampmlabel": false,
+    "ampmposition": "top-left",
+    "worldclocks": false,
+    "timezone": "auto"
+  },
+  "worldclocks": [],
+  "analogstyle": {
+    "face": "none",
+    "hands": "modern",
+    "shape": "round",
+    "border": "#ffff",
+    "background": "#fff2"
+  },
+  "weather": {
+    "city": "Istanbul",
+    "unit": "metric",
+    "show_unit": false,
+    "provider": "",
+    "moreinfo": "none",
+    "forecast": "auto",
+    "temperature": "actual",
+    "geolocation": "approximate"
+  },
+  "greetingscustom": {
+    "morning": "",
+    "afternoon": "",
+    "evening": "",
+    "night": ""
+  },
+  "notes": {
+    "on": false,
+    "opacity": 0.1,
+    "background": "#fff2",
+    "width": 40,
+    "align": "left",
+    "text": "## Edit this note!\n\n[ ] With markdown titles, lists, and checkboxes\n\n[ ] Learn more on https://bonjourr.fr/docs/overview#notes\n\n[ ] "
+  },
+  "searchbar": {
+    "on": true,
+    "opacity": 0.1,
+    "background": "#fff1",
+    "width": 30,
+    "newtab": false,
+    "suggestions": true,
+    "engine": "google",
+    "request": "",
+    "placeholder": ""
+  },
+  "quotes": {
+    "on": true,
+    "type": "classic",
+    "frequency": "day",
+    "author": false,
+    "last": 1796593393535
+  },
+  "pomodoro": {
+    "on": false,
+    "mode": "pomodoro",
+    "pause": 0,
+    "end": 0,
+    "timeFor": {
+      "pomodoro": 1500,
+      "break": 300,
+      "longbreak": 1200
+    },
+    "focus": false,
+    "sound": true,
+    "volume": 0.7,
+    "alarm": "marimba",
+    "history": []
+  },
+  "font": {
+    "color": "#ffffff",
+    "size": "14",
+    "family": "",
+    "system": true,
+    "weightlist": [],
+    "weight": "300"
+  },
+  "supporters": {
+    "enabled": false
+  },
+  "move": {
+    "selection": "single",
+    "layouts": {
+      "single": {
+        "items": {},
+        "grid": [
+          [
+            "searchbar"
+          ],
+          [
+            "time"
+          ],
+          [
+            "main"
+          ],
+          [
+            "quicklinks"
+          ],
+          [
+            "quotes"
+          ]
+        ]
+      }
+    }
+  },
+  "linksajqecj": {
+    "_id": "linksajqecj",
+    "parent": "default",
+    "order": 6,
+    "title": "Akakce",
+    "url": "https://www.akakce.com/",
+    "icon": {
+      "type": "url",
+      "value": "https://image.thum.io/get/width/1200/crop/648/noanimate/https://www.akakce.com/"
+    }
+  },
+  "linksrboaok": {
+    "_id": "linksrboaok",
+    "parent": "default",
+    "order": 4,
+    "title": "Trendyol",
+    "url": "https://www.trendyol.com/",
+    "icon": {
+      "type": "url",
+      "value": "https://support.channelengine.com/hc/article_attachments/11678586901405"
+    }
+  },
+  "linksjnhnln": {
+    "_id": "linksjnhnln",
+    "parent": "default",
+    "order": 3,
+    "title": "Hepsiburada",
+    "url": "https://www.hepsiburada.com/",
+    "icon": {
+      "type": "url",
+      "value": "https://image.thum.io/get/width/1200/crop/648/noanimate/https://www.hepsiburada.com/"
+    }
+  },
+  "linksmeimad": {
+    "_id": "linksmeimad",
+    "parent": "default",
+    "order": 2,
+    "title": "Maps",
+    "url": "https://www.google.com/maps",
+    "icon": {
+      "type": "url",
+      "value": "https://storage.googleapis.com/support-forums-api/attachment/message-133259682-13534233641263847561.jpg"
+    }
+  },
+  "linkshbnqjf": {
+    "_id": "linkshbnqjf",
+    "parent": "default",
+    "order": 1,
+    "title": "Gemini",
+    "url": "https://gemini.google.com/",
+    "icon": {
+      "type": "url",
+      "value": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6ptAuJUnqilCgWl6FF4NDtQ7od0vgOWjT7L3JdDdSBg&s=10"
+    }
+  },
+  "linksfqknmb": {
+    "_id": "linksfqknmb",
+    "parent": "default",
+    "order": 5,
+    "title": "Sahibinden",
+    "url": "https://www.sahibinden.com/",
+    "icon": {
+      "type": "url",
+      "value": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUQIkWmLI_2b0GZu0L6CsQoE7simdO1VaYikL1NRBdNg&s=10"
+    }
+  },
+  "linksgnqfdp": {
+    "_id": "linksgnqfdp",
+    "parent": "default",
+    "order": 7,
+    "title": "N11",
+    "url": "https://www.n11.com",
+    "icon": {
+      "type": "url",
+      "value": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxDc0B7K7qN7FCSkNL5HacwOCcod55WPEjpPlhYxgxHg&s"
+    }
+  },
+  "linksoqjikn": {
+    "_id": "linksoqjikn",
+    "parent": "default",
+    "order": 0,
+    "title": "SesliSozluk",
+    "url": "https://www.seslisozluk.net/",
+    "icon": {
+      "type": "url",
+      "value": "https://blogsal.net/wp-content/uploads/2020/12/en-iyi-ingilizce-turkce-sozluk-uygulamasi-sesli-sozluk.jpg"
+    }
+  }
+}

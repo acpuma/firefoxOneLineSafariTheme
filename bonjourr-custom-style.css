@@ -1,0 +1,156 @@
+/* round searchbar */
+#sb_container, #searchbar-wrapper {
+    border-radius: 100px;
+}
+/* adds logo to the searchbar */
+#searchbar {
+  /* use any direct link to an image you want */
+  background: url('https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg') no-repeat 15px center;
+  /* you might need to play around with the two following values to get to a fitting result */
+  background-size: 23px;
+  padding-left: 47px;
+
+}
+
+/* Hides photo author credits. */
+
+#credit {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.4s, visibility 0.4s;
+}
+
+#credit-container:hover #credit {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* quicklink favicons */
+#linkblocks #linksfqknmb a {--quicklink-favicon: url("https://services.bonjourr.fr/favicon/blob/https://www.sahibinden.com");--quicklink-title-inset: 36px;}
+#linkblocks #linksdjahqq a {--quicklink-favicon: url("https://services.bonjourr.fr/favicon/blob/https://github.com");--quicklink-title-inset: 36px;}
+#linkblocks #linkshbnqjf a {--quicklink-favicon: url("https://services.bonjourr.fr/favicon/blob/https://gemini.google.com");--quicklink-title-inset: 36px;}
+#linkblocks #linksrboaok a {--quicklink-favicon: url("https://services.bonjourr.fr/favicon/blob/https://www.trendyol.com");--quicklink-title-inset: 36px;}
+#linkblocks #linksoqjikn a {--quicklink-favicon: url("https://services.bonjourr.fr/favicon/blob/https://www.seslisozluk.net");--quicklink-title-inset: 36px;}
+#linkblocks #linksjnhnln a {--quicklink-favicon: url("https://services.bonjourr.fr/favicon/blob/https://www.hepsiburada.com");--quicklink-title-inset: 36px;}
+#linkblocks #linksmeimad a {--quicklink-favicon: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Google_Maps_icon_%282015-2020%29.svg/500px-Google_Maps_icon_%282015-2020%29.svg.png?utm_source=tr.wikipedia.org&utm_campaign=index&utm_content=thumbnail");--quicklink-title-inset: 36px;}
+#linkblocks #linksgnqfdp a {--quicklink-favicon: url("https://services.bonjourr.fr/favicon/blob/https://www.n11.com");--quicklink-title-inset: 36px;}
+#linkblocks #linksajqecj a {--quicklink-favicon: url("https://services.bonjourr.fr/favicon/blob/https://www.akakce.com");--quicklink-title-inset: 36px;}
+/* end quicklink favicons */
+
+#linkblocks {
+    --quicklink-row-scale: calc(196 / (7.1 * 16));
+    width: min(1120px, calc(100vw - 64px)) !important;
+    max-width: 100% !important;
+  }
+
+  #linkblocks.medium {
+    --quicklink-row-scale: calc(196 / (5.5 * 16));
+  }
+
+  #linkblocks.small {
+    --quicklink-row-scale: calc(196 / (4 * 16));
+  }
+
+  #linkblocks.inline {
+    --quicklink-row-scale: calc(196 / (13 * 16));
+  }
+
+  #linkblocks.text {
+    --quicklink-row-scale: calc(196 / (5 * 16));
+  }
+
+  #linkblocks .link-group {
+    width: 100% !important;
+  }
+
+  #linkblocks .link-list:not(.in-drag) {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 16px !important;
+    width: 100% !important;
+    max-width: calc(var(--links-width, 1120px) * var(--quicklink-row-scale) - 16px) !important;
+    font-size: 16px !important;
+    border: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #linkblocks .link-elem:not(.removed) {
+    width: min(120px, 100%) !important;
+    flex-shrink: 0 !important;
+  }
+
+  #linkblocks .link-elem a {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border-radius: 16px !important;
+    background: rgba(230, 230, 230, 0.86) !important;
+    backdrop-filter: blur(8px) !important;
+    box-shadow: 0 8px 10px rgba(0, 0, 0, 0.45), 0 2px 5px rgba(0, 0, 0, 0.28) !important;
+    color: #eeeeee !important;
+    text-shadow: none !important;
+  }
+
+  #linkblocks .link-elem .link-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 66px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  #linkblocks .link-elem .link-icon img {
+    display: block !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: top center !important;
+    border-radius: 0 !important;
+    transform: none !important;
+  }
+
+  #linkblocks .link-elem .link-elem-title {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 22px !important;
+    min-height: 22px !important;
+    max-height: 22px !important;
+    padding: 2px 4px 7px var(--quicklink-title-inset, 12px) !important;
+    background-color: transparent !important;
+    background-image: var(--quicklink-favicon, none) !important;
+    background-size: 16px 16px !important;
+    background-position: 12px center !important;
+    background-repeat: no-repeat !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 18px !important;
+    letter-spacing: 0 !important;
+    text-align: start !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    text-decoration: none !important;
+				color: black !important;
+  }
+
+  #linkblocks .link-elem a:hover {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.32) !important;
+  }
+
+  #linkblocks .link-elem a:focus-visible,
+  #linkblocks .link-elem.selected a {
+    outline: 2px solid #fabd2f !important;
+    outline-offset: 3px !important;
+  }	

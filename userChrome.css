@@ -52,8 +52,8 @@
   /* URL Bar width (min applied normally, max on focus). The px ceiling caps
      growth on ultrawide/4K, where bare vw scales to absurd widths (issue #6).
      Caps engage from ~1800px CSS-px viewport; below that the vw value wins. */
-  --uc-urlbar-min-width: clamp(320px, 34vw, 560px);
-  --uc-urlbar-max-width: max(var(--uc-urlbar-min-width), min(50vw, 650px));
+  --uc-urlbar-min-width: clamp(340px, 28vw, 380px);
+  --uc-urlbar-max-width: calc(clamp(160px, 34vw, 400px) + 140px);
 
   /* Dynamic tab widths. The inactive ceiling is intentionally lower than the
      active one: inactive tabs cap sooner, freeing strip space for the active
@@ -100,7 +100,7 @@
   /* Width reserved for the pinned puzzle button. Also its distance from the
    * window controls beyond the hamburger, so it doubles as the gap knob:
    * lower it to pull the two buttons closer, raise it to space them out. */
-  --uc-extensions-button-width: 38px;
+  --uc-extensions-button-width: 42px;
 
   /* Extra toolbar button width (extensions, uBlock etc.) */
   --uc-toolbar-button-width: 0px;
@@ -971,7 +971,6 @@ sidebar-main,
   width: auto !important;
   flex: 1 1 0 !important;
 }
-
 #nav-bar :is(#urlbar-input-container, .urlbar-input-container) > *,
 #nav-bar #identity-box,
 #nav-bar #identity-icon-box {
@@ -994,7 +993,7 @@ sidebar-main,
 /* Firefox 158 sidebar button sits in the nav-bar; widen the row by its width. */
 :root:has(#nav-bar #sidebar-button) {
   --uc-urlbar-min-width: calc(clamp(300px, 30vw, 500px) + 64px);
-  --uc-urlbar-max-width: max(var(--uc-urlbar-min-width), min(36vw, 480px) + 64px);
+  --uc-urlbar-max-width: calc(var(--uc-urlbar-min-width) + 40px);
 }
 
 #titlebar {
@@ -1008,7 +1007,8 @@ sidebar-main,
 
 /* Fixed hamburger/puzzle are already cleared by the customization target's padding-inline-end. */
 #tabbrowser-tabs:not([orient="vertical"]) {
-  max-width: calc(100% - var(--uc-toolbar-button-width) - var(--uc-drag-space) - var(--uc-newtab-width)) !important;
+  /* No --uc-newtab-width reserve: flex shrink makes room for the overflow-only #new-tab-button. */
+  max-width: calc(100% - var(--uc-toolbar-button-width) - var(--uc-drag-space)) !important;
 }
 
 /* Firefox 156+ sets [focused] as a boolean attribute (value ""), not "true". */
@@ -1326,8 +1326,9 @@ sidebar-main,
 
 #urlbar[open] > #urlbar-background,
 #urlbar[open] > .urlbar-background {
-  background: color-mix(in srgb, var(--uc-color-base) var(--uc-glass-opacity), transparent) !important;
-  backdrop-filter: blur(var(--uc-glass-blur)) saturate(140%) !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
   border: none !important;
   border-radius: var(--uc-capsule-radius) !important;
 }
@@ -1356,6 +1357,7 @@ sidebar-main,
   border: 1px solid var(--uc-urlbar-border) !important;
   border-radius: var(--uc-capsule-radius) !important;
   box-sizing: border-box !important;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.25) !important;
 }
 
 :root[lwtheme] #urlbar:not([open]) > #urlbar-background,
@@ -1374,12 +1376,23 @@ sidebar-main,
 
 :root[lwtheme] #urlbar[open] #urlbar-input-container,
 :root[lwtheme] #urlbar[open] .urlbar-input-container {
-  background: rgba(0, 0, 0, 0.15) !important;
+  background: rgba(0, 0, 0, 0.3) !important;
 }
 
 :root[lwtheme] #urlbar[open] > #urlbar-background,
 :root[lwtheme] #urlbar[open] > .urlbar-background {
-  background: var(--lwt-accent-color) !important;
+  background: transparent !important;
+}
+
+/* The list's backdrop is .urlbarView-background, the lower half of Nova's joint background. */
+#urlbar > .urlbarView > .urlbarView-background {
+  inset-block-start: 4px !important;
+  clip-path: none !important;
+  background-color: rgba(22, 22, 22, 0.7) !important;
+  backdrop-filter: blur(20px) saturate(140%) !important;
+  border: 1px var(--uc-urlbar-border) !important;
+  border-radius: var(--uc-capsule-radius) !important;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.25) !important;
 }
 
 /* Nova extends the breakout by growing .urlbar-background past the popover
@@ -1566,8 +1579,8 @@ sidebar-main,
 /* Safari-style capsules: back/forward share one pill, reload is a circle.
    Painted on the icon box so the capsule is exactly as tall as the URL field. */
 #nav-bar :is(#back-button, #forward-button, #reload-button, #stop-button) > .toolbarbutton-icon {
-  height: 34px !important;
-  padding-block: 8px !important;
+  height: 40px !important;
+  padding-block: 11px !important;
   background-color: var(--uc-color-capsule) !important;
   border: 1px solid var(--uc-urlbar-border) !important;
   opacity: 1 !important;
@@ -1575,14 +1588,14 @@ sidebar-main,
 #nav-bar #back-button { padding-inline-end: 0 !important; }
 #nav-bar #forward-button { padding-inline-start: 0 !important; }
 #nav-bar #back-button > .toolbarbutton-icon {
-  width: 44px !important;
-  padding-inline: 13px 12px !important;
+  width: 50px !important;
+  padding-inline: 16px 15px !important;
   border-right: none !important;
   border-radius: var(--uc-capsule-radius) 0 0 var(--uc-capsule-radius) !important;
 }
 #nav-bar #forward-button > .toolbarbutton-icon {
-  width: 44px !important;
-  padding-inline: 12px 13px !important;
+  width: 50px !important;
+  padding-inline: 15px 16px !important;
   border-left: none !important;
   border-radius: 0 var(--uc-capsule-radius) var(--uc-capsule-radius) 0 !important;
   background-image: linear-gradient(var(--uc-urlbar-border), var(--uc-urlbar-border)) !important;
@@ -1591,8 +1604,8 @@ sidebar-main,
   background-repeat: no-repeat !important;
 }
 #nav-bar :is(#reload-button, #stop-button) > .toolbarbutton-icon {
-  width: 34px !important;
-  padding-inline: 8px !important;
+  width: 40px !important;
+  padding-inline: 11px !important;
   border-radius: var(--uc-capsule-radius) !important;
 }
 #nav-bar #stop-reload-button {
@@ -1610,19 +1623,19 @@ sidebar-main,
     padding-inline: 0 !important;
   }
   #nav-bar :is(#unified-extensions-button, #PanelUI-menu-button) > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
-    width: 38px !important;
-    height: 34px !important;
-    padding-block: 8px !important;
+    width: 42px !important;
+    height: 40px !important;
+    padding-block: 11px !important;
     background-color: var(--uc-color-capsule) !important;
     border: 1px solid var(--uc-urlbar-border) !important;
   }
   #nav-bar #unified-extensions-button > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
-    padding-inline: 11px 10px !important;
+    padding-inline: 13px 12px !important;
     border-right: none !important;
     border-radius: var(--uc-capsule-radius) 0 0 var(--uc-capsule-radius) !important;
   }
   #nav-bar #PanelUI-menu-button > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
-    padding-inline: 10px 11px !important;
+    padding-inline: 12px 13px !important;
     border-left: none !important;
     border-radius: 0 var(--uc-capsule-radius) var(--uc-capsule-radius) 0 !important;
     background-image: linear-gradient(var(--uc-urlbar-border), var(--uc-urlbar-border)) !important;
@@ -1652,6 +1665,17 @@ sidebar-main,
   max-width: 4px !important;
 }
 
+/* "Restore Defaults" adds flexible spaces around the URL bar. */
+:root:not([customizing]) #nav-bar toolbarspring {
+  display: none !important;
+}
+
+/* Customize mode: the fixed-width nav-bar squeezed dropped buttons to 0px. */
+:root[customizing] #nav-bar toolbarpaletteitem:not(#wrapper-urlbar-container) {
+  flex-shrink: 0 !important;
+  min-width: auto !important;
+}
+
 /* The new-tab "+" lives in the tab strip, not #nav-bar, so the rules above
    miss it. Same fill model and background clear, scoped to its two ids. */
 :is(#tabs-newtab-button, #new-tab-button) {
@@ -1670,10 +1694,10 @@ sidebar-main,
   --toolbarbutton-icon-fill: var(--tab-selected-textcolor, #fabd2f) !important;
 }
 :is(#tabs-newtab-button, #new-tab-button) > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
-  width: 34px !important;
-  height: 34px !important;
-  /* 34px box - 2px border - 16px padding = 16px glyph; native inline padding squashed it. */
-  padding: 8px !important;
+  width: 40px !important;
+  height: 40px !important;
+  /* 40px box - 2px border - 22px padding = 16px glyph; native inline padding squashed it. */
+  padding: 11px !important;
   background-color: var(--uc-color-capsule) !important;
   border: 1px solid var(--uc-urlbar-border) !important;
   border-radius: var(--uc-capsule-radius) !important;
@@ -2562,6 +2586,28 @@ sidebar-main {
 /* remove tab shadow */
 .tabbrowser-tab > .tab-stack > .tab-background {
   box-shadow: none !important;
+}
+
+/* Keep each tab's label/icon painted inside its own box. */
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab:not([pinned]) > .tab-stack > .tab-content {
+  overflow: clip !important;
+  contain: paint !important;
+}
+
+/* center tabs in the strip: auto margins on the outer unpinned tabs/groups */
+#tabbrowser-arrowscrollbox:not([overflowing])
+  > :nth-child(1 of :is(.tabbrowser-tab, tab-group):not([pinned], [hidden])) {
+  margin-inline-start: auto !important;
+}
+#tabbrowser-arrowscrollbox:not([overflowing])
+  > :nth-last-child(1 of :is(.tabbrowser-tab, tab-group):not([pinned], [hidden])) {
+  margin-inline-end: auto !important;
+}
+/* Window-centre offset with few tabs. transform keeps layout (and the + button) untouched. */
+#tabbrowser-tabs:not([orient="vertical"], [movingtab])
+  > #tabbrowser-arrowscrollbox:not(:has(> :nth-child(4 of .tabbrowser-tab:not([hidden]))))
+  > :is(.tabbrowser-tab, tab-group) {
+  transform: translateX(calc((170px - var(--uc-urlbar-min-width)) / 2)) !important;
 }
 
 /* multi tab selection */
@@ -3494,7 +3540,7 @@ html[id^="taskbartab"] #unified-extensions-button {
     background: color-mix(in srgb, var(--lwt-accent-color) 95%, transparent) !important;
   }
 
-  &[lwtheme] :is(.urlbar-input-container, #urlbar-input-container) {
+  &[lwtheme] #urlbar:not([open]) :is(.urlbar-input-container, #urlbar-input-container) {
     background-color: transparent !important;
   }
 }
@@ -3553,6 +3599,6 @@ html[id^="taskbartab"] #unified-extensions-button {
 
 /* New tab: the sampled colour matches the wallpaper, so a near-opaque tint hid it; keep it light. */
 :root[uc-newtab][uc-page-scrolled]:not([inFullscreen]):not([customizing]) #navigator-toolbox::before {
-  background: color-mix(in srgb, var(--uc-color-base) 30%, transparent) !important;
+  background: color-mix(in srgb, var(--uc-color-base) 20%, transparent) !important;
 }
 
